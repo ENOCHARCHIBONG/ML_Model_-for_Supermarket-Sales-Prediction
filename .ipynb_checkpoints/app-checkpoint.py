@@ -1,131 +1,165 @@
-import streamlit as st
-import pandas as pd
-import joblib
-
-# Load model
-model = joblib.load("extra_trees_sales_model.pkl")
-
-st.title("Supermarket Sales Prediction")
-st.write("Predict the total sales of a supermarket transaction.")
-
-# -------------------------
-# User Inputs
-# -------------------------
-
-branch = st.selectbox("Branch", ["A", "B", "C"])
-
-city = st.selectbox(
-    "City",
-    ["Yangon", "Naypyitaw", "Mandalay"]
-)
-
-customer_type = st.selectbox(
-    "Customer Type",
-    ["Member", "Normal"]
-)
-
-gender = st.selectbox(
-    "Gender",
-    ["Male", "Female"]
-)
-
-product_line = st.selectbox(
-    "Product Line",
-    [
-        "Electronic accessories",
-        "Fashion accessories",
-        "Food and beverages",
-        "Health and beauty",
-        "Home and lifestyle",
-        "Sports and travel"
-    ]
-)
-
-unit_price = st.number_input(
-    "Unit Price",
-    min_value=0.0
-)
-
-quantity = st.number_input(
-    "Quantity",
-    min_value=1,
-    step=1
-)
-
-payment = st.selectbox(
-    "Payment Method",
-    ["Cash", "Credit card", "Ewallet"]
-)
-
-rating = st.slider(
-    "Rating",
-    1.0,
-    10.0,
-    5.0
-)
-
-year = st.number_input(
-    "Year",
-    value=2019
-)
-
-month = st.selectbox(
-    "Month",
-    list(range(1,13))
-)
-
-day = st.slider(
-    "Day",
-    1,
-    31,
-    15
-)
-
-weekday = st.selectbox(
-    "Weekday",
-    [
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday",
-        "Saturday",
-        "Sunday"
-    ]
-)
-
-hour = st.slider(
-    "Hour",
-    0,
-    23,
-    12
-)
-
-# -------------------------
-# Prediction
-# -------------------------
-
-if st.button("Predict Sales"):
-
-    input_data = pd.DataFrame({
-        "Branch":[branch],
-        "City":[city],
-        "Customer type":[customer_type],
-        "Gender":[gender],
-        "Product line":[product_line],
-        "Unit price":[unit_price],
-        "Quantity":[quantity],
-        "Payment":[payment],
-        "Rating":[rating],
-        "Year":[year],
-        "Month":[month],
-        "Day":[day],
-        "Weekday":[weekday],
-        "Hour":[hour]
-    })
-
-    prediction = model.predict(input_data)
-
-    st.success(
-        f"Predicted Sales: ${prediction[0]:,.2f}"
-    )
+{
+ "cells": [
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "2b64210d-c0b3-4eea-b5d2-f9855661de5b",
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "import streamlit as st\n",
+    "import pandas as pd\n",
+    "import joblib\n",
+    "\n",
+    "# Load model\n",
+    "model = joblib.load(\"extra_trees_sales_model.pkl\")\n",
+    "\n",
+    "st.title(\"Supermarket Sales Prediction\")\n",
+    "st.write(\"Predict the total sales of a supermarket transaction.\")\n",
+    "\n",
+    "# -------------------------\n",
+    "# User Inputs\n",
+    "# -------------------------\n",
+    "\n",
+    "branch = st.selectbox(\"Branch\", [\"A\", \"B\", \"C\"])\n",
+    "\n",
+    "city = st.selectbox(\n",
+    "    \"City\",\n",
+    "    [\"Yangon\", \"Naypyitaw\", \"Mandalay\"]\n",
+    ")\n",
+    "\n",
+    "customer_type = st.selectbox(\n",
+    "    \"Customer Type\",\n",
+    "    [\"Member\", \"Normal\"]\n",
+    ")\n",
+    "\n",
+    "gender = st.selectbox(\n",
+    "    \"Gender\",\n",
+    "    [\"Male\", \"Female\"]\n",
+    ")\n",
+    "\n",
+    "product_line = st.selectbox(\n",
+    "    \"Product Line\",\n",
+    "    [\n",
+    "        \"Electronic accessories\",\n",
+    "        \"Fashion accessories\",\n",
+    "        \"Food and beverages\",\n",
+    "        \"Health and beauty\",\n",
+    "        \"Home and lifestyle\",\n",
+    "        \"Sports and travel\"\n",
+    "    ]\n",
+    ")\n",
+    "\n",
+    "unit_price = st.number_input(\n",
+    "    \"Unit Price\",\n",
+    "    min_value=0.0\n",
+    ")\n",
+    "\n",
+    "quantity = st.number_input(\n",
+    "    \"Quantity\",\n",
+    "    min_value=1,\n",
+    "    step=1\n",
+    ")\n",
+    "\n",
+    "payment = st.selectbox(\n",
+    "    \"Payment Method\",\n",
+    "    [\"Cash\", \"Credit card\", \"Ewallet\"]\n",
+    ")\n",
+    "\n",
+    "rating = st.slider(\n",
+    "    \"Rating\",\n",
+    "    1.0,\n",
+    "    10.0,\n",
+    "    5.0\n",
+    ")\n",
+    "\n",
+    "year = st.number_input(\n",
+    "    \"Year\",\n",
+    "    value=2019\n",
+    ")\n",
+    "\n",
+    "month = st.selectbox(\n",
+    "    \"Month\",\n",
+    "    list(range(1,13))\n",
+    ")\n",
+    "\n",
+    "day = st.slider(\n",
+    "    \"Day\",\n",
+    "    1,\n",
+    "    31,\n",
+    "    15\n",
+    ")\n",
+    "\n",
+    "weekday = st.selectbox(\n",
+    "    \"Weekday\",\n",
+    "    [\n",
+    "        \"Monday\",\n",
+    "        \"Tuesday\",\n",
+    "        \"Wednesday\",\n",
+    "        \"Thursday\",\n",
+    "        \"Friday\",\n",
+    "        \"Saturday\",\n",
+    "        \"Sunday\"\n",
+    "    ]\n",
+    ")\n",
+    "\n",
+    "hour = st.slider(\n",
+    "    \"Hour\",\n",
+    "    0,\n",
+    "    23,\n",
+    "    12\n",
+    ")\n",
+    "\n",
+    "# -------------------------\n",
+    "# Prediction\n",
+    "# -------------------------\n",
+    "\n",
+    "if st.button(\"Predict Sales\"):\n",
+    "\n",
+    "    input_data = pd.DataFrame({\n",
+    "        \"Branch\":[branch],\n",
+    "        \"City\":[city],\n",
+    "        \"Customer type\":[customer_type],\n",
+    "        \"Gender\":[gender],\n",
+    "        \"Product line\":[product_line],\n",
+    "        \"Unit price\":[unit_price],\n",
+    "        \"Quantity\":[quantity],\n",
+    "        \"Payment\":[payment],\n",
+    "        \"Rating\":[rating],\n",
+    "        \"Year\":[year],\n",
+    "        \"Month\":[month],\n",
+    "        \"Day\":[day],\n",
+    "        \"Weekday\":[weekday],\n",
+    "        \"Hour\":[hour]\n",
+    "    })\n",
+    "\n",
+    "    prediction = model.predict(input_data)\n",
+    "\n",
+    "    st.success(\n",
+    "        f\"Predicted Sales: ${prediction[0]:,.2f}\"\n",
+    "    )"
+   ]
+  }
+ ],
+ "metadata": {
+  "kernelspec": {
+   "display_name": "Python [conda env:base] *",
+   "language": "python",
+   "name": "conda-base-py"
+  },
+  "language_info": {
+   "codemirror_mode": {
+    "name": "ipython",
+    "version": 3
+   },
+   "file_extension": ".py",
+   "mimetype": "text/x-python",
+   "name": "python",
+   "nbconvert_exporter": "python",
+   "pygments_lexer": "ipython3",
+   "version": "3.12.7"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 5
+}
